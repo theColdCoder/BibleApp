@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Daily Verse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="verse-section">
+      <h1 class="page-title">Get Daily Verse</h1>
+
+      <div class="verse-card" id="verseCard">
+        <% if (verse) { %>
+          <p class="verse-text">"<%= verse.text %>"</p>
+          <p class="verse-reference">— <%= verse.reference %></p>
+        <% } else { %>
+          <p class="verse-text verse-placeholder">Your verse will appear here...</p>
+        <% } %>
+      </div>
+
+      <form action="/verse/random" method="GET" class="verse-form">
+        <button type="submit" class="btn-random">Get Random Verse</button>
+      </form>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
